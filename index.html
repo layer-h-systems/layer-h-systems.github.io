@@ -4,13 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b1017">
-    <meta name="description" content="Layer-H is developing Developer Core, an engineering system intended to guide AI-agent work with human-defined scope and evidence for review.">
-    <meta property="og:title" content="Layer-H Systems — Developer Core in Development">
-    <meta property="og:description" content="Layer-H is developing Developer Core, an engineering system intended to guide AI-agent work with human-defined scope and evidence for review.">
+    <meta name="description" content="Layer-H Systems is developing evidence-oriented engineering systems with explicit task identity, bounded execution, verification, and human review.">
+    <meta property="og:title" content="Layer-H Systems — Technology & Evidence">
+    <meta property="og:description" content="Layer-H Systems is developing evidence-oriented engineering systems with explicit task identity, bounded execution, verification, and human review.">
     <meta property="og:type" content="website">
-    <title>Layer-H Systems — Developer Core in Development</title>
+    <title>Layer-H Systems — Technology & Evidence</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css?v=r3-axis-fix-1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -18,13 +18,14 @@
     <header class="site-header">
       <div class="shell header-inner">
         <a class="brand" href="#top" aria-label="Layer-H Systems home">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <img class="brand-logo" width="48" height="48" src="assets/layer-h-axis.png" alt="" aria-hidden="true">
           <span class="brand-name">LAYER<span class="brand-hyphen">-</span>H</span>
         </a>
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#problem">The problem</a>
+          <a href="#epistemic-core">Epistemic Core</a>
           <a href="#developer-core">Developer Core</a>
-          <a href="#how-it-works">How it works</a>
+          <a href="#validation">Validation</a>
+          <a href="#research">Research</a>
           <a class="nav-cta" href="#early-access">Early access <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -84,6 +85,27 @@
         </div>
       </section>
 
+      <section class="epistemic-section section-pad" id="epistemic-core" aria-labelledby="epistemic-title">
+        <div class="shell">
+          <div class="technical-intro">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Evidence foundation</p>
+              <h2 id="epistemic-title">Epistemic Core:<br><span>know what happened.</span></h2>
+            </div>
+            <p class="technical-lede">Epistemic Core is the evidence-oriented foundation of Layer-H: execution records distinguish what was observed and verified from outcomes that remain unknown.</p>
+          </div>
+          <div class="evidence-principles">
+            <article><span>01</span><h3>Explicit task identity</h3><p>Give each bounded task a defined identity so relevant execution state and evidence can be associated with it.</p></article>
+            <article><span>02</span><h3>Evidence-driven execution</h3><p>Use recorded actions and available evidence to inform execution and review, rather than treating an answer as proof.</p></article>
+            <article><span>03</span><h3>Verification & traceability</h3><p>Connect task intent, execution records, checks, and their outcomes for review.</p></article>
+            <article><span>04</span><h3>Bounded recovery</h3><p>Historical engineering records document bounded offline recovery and verification behavior.</p></article>
+            <article><span>05</span><h3>Durable execution records</h3><p>Retain task records that support later inspection of the execution and its evidence.</p></article>
+            <article><span>06</span><h3>Knowns & unknowns</h3><p>Keep observed facts separate from outcomes that could not be established.</p></article>
+          </div>
+          <p class="qualification-note">Recovery behavior described here is limited to documented offline engineering scopes; it is not a claim of universal autonomous recovery.</p>
+        </div>
+      </section>
+
       <section class="core-section section-pad" id="developer-core" aria-labelledby="core-title">
         <div class="shell">
           <div class="core-intro">
@@ -91,7 +113,7 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Layer-H Developer Core</p>
               <h2 id="core-title">Engineering control,<br><span>built into the process.</span></h2>
             </div>
-            <p class="core-intro-copy">Developer Core is the Layer-H engineering system in development for independent developers and engineering teams.</p>
+            <p class="core-intro-copy">Developer Core is an engineering system under development for independent developers and engineering teams. Product objectives are distinct from capabilities verified in specific offline engineering scopes.</p>
           </div>
           <div class="core-grid">
             <article class="core-card">
@@ -123,7 +145,7 @@
               <span class="card-type">Design focus</span>
             </article>
           </div>
-          <p class="maturity-note"><span aria-hidden="true">*</span> These are product objectives, not a claim that every capability is currently available.</p>
+          <p class="maturity-note">Product objectives are not a statement that every capability is available or has been verified beyond its specific engineering scope.</p>
         </div>
       </section>
 
@@ -143,15 +165,15 @@
             </li>
             <li class="workflow-step">
               <span class="step-index">02</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Authorization</h3><p>Scope and permitted actions are made explicit.</p>
+              <h3>Explicit authorization</h3><p>Scope and permitted actions are made explicit.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">03</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Execution</h3><p>Agent work proceeds within the authorized boundary.</p>
+              <h3>Controlled execution</h3><p>Work proceeds within the authorized boundary.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">04</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Evidence</h3><p>Changes and relevant records are surfaced for review.</p>
+              <h3>Evidence collection</h3><p>Changes and relevant records are surfaced for review.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">05</span><span class="step-node" aria-hidden="true"></span>
@@ -187,21 +209,84 @@
         </div>
       </section>
 
+      <section class="architecture-section section-pad" id="modular-architecture" aria-labelledby="architecture-title">
+        <div class="shell">
+          <div class="technical-intro">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Modular architecture</p>
+              <h2 id="architecture-title">Specialized work,<br><span>within clear boundaries.</span></h2>
+            </div>
+            <p class="technical-lede">Layer-H uses a modular approach to execution, verification, and specialized computation. Modules are scoped components—not an invitation to unrestricted execution.</p>
+          </div>
+          <div class="architecture-grid">
+            <article class="architecture-card">
+              <span class="technical-label">OPT-IN INTEGRATION</span>
+              <h3>Classical optimization</h3>
+              <p>A bounded, opt-in classical optimization integration has recorded implementation and focused testing.</p>
+              <p class="technical-note">This evidence does not establish automatic module selection or unrestricted plugin execution.</p>
+            </article>
+            <article class="architecture-card reuse-card" id="state-reuse">
+              <span class="technical-label">LOCAL TASK STATE</span>
+              <h3>State reuse &amp; caching</h3>
+              <p>An existing local mechanism reuses task state when task identities match.</p>
+              <p class="technical-note">This local task-state reuse is distinct from prompt caching provided by an LLM service. No token-cache ratio or cost-saving benchmark is claimed.</p>
+            </article>
+          </div>
+          <aside class="swarm-note" id="swarm" aria-labelledby="swarm-title">
+            <span class="swarm-index" aria-hidden="true">R&amp;D</span>
+            <div><span class="technical-label">DEVELOPMENT DIRECTION</span><h3 id="swarm-title">Swarm coordination</h3><p>Multi-agent coordination is a development direction. No verified or production-ready Swarm runtime, autonomous orchestration, or agent-scaling performance is claimed.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="validation-section section-pad" id="validation" aria-labelledby="validation-title">
+        <div class="shell">
+          <div class="validation-heading">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Engineering &amp; validation</p>
+              <h2 id="validation-title">Measured in scope.<br><span>Recorded for review.</span></h2>
+            </div>
+            <p class="historical-label">Historical, scoped engineering results</p>
+          </div>
+          <div class="validation-panel">
+            <div class="regression-copy">
+              <h3>F6-D2 regression progression</h3>
+              <p>Historical regression-suite snapshots; counts are shown as recorded, not added together.</p>
+              <figure class="regression-chart" aria-label="Historical regression progression from 626 to 771 passed tests across five recorded checkpoints">
+                <div class="chart-row"><span class="chart-label">M2-C.5.2</span><span class="chart-track"><span style="--bar:81%"></span></span><strong>626 passed</strong></div>
+                <div class="chart-row"><span class="chart-label">M2-C.6.1</span><span class="chart-track"><span style="--bar:89%"></span></span><strong>683 passed</strong></div>
+                <div class="chart-row"><span class="chart-label">M2-C.6.2</span><span class="chart-track"><span style="--bar:95%"></span></span><strong>729 passed</strong></div>
+                <div class="chart-row"><span class="chart-label">M2-C.6.3</span><span class="chart-track"><span style="--bar:98%"></span></span><strong>757 passed</strong></div>
+                <div class="chart-row chart-row-final"><span class="chart-label">M3</span><span class="chart-track"><span style="--bar:100%"></span></span><strong>771 passed</strong></div>
+              </figure>
+              <p class="chart-footnote">M3 closure record: November 2026 · 1 skipped · 49 modules</p>
+            </div>
+            <div class="recovery-record">
+              <span class="technical-label">OFFLINE CRASH-RECOVERY ACCEPTANCE</span>
+              <strong class="recovery-count">14 <span>test cases passed</span></strong>
+              <strong class="recovery-count">25 <span>fresh-process recoveries</span></strong>
+              <p>Recorded historical acceptance results from a bounded offline engineering scope.</p>
+            </div>
+          </div>
+          <p class="qualification-note">These results describe specific historical engineering scopes. They do not imply unrestricted full-repository coverage or independent third-party certification.</p>
+        </div>
+      </section>
+
       <section class="research-section section-pad" id="research" aria-labelledby="research-title">
         <div class="shell research-inner">
           <div class="research-glyph" aria-hidden="true"><span></span><span></span><span></span></div>
           <div class="research-copy">
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Research direction</p>
-            <h2 id="research-title">Curiosity, kept<br><span>in its own lane.</span></h2>
-            <p>Quantum Research is an optional exploratory direction. It is separate from Developer Core and does not imply quantum advantage, guaranteed benefits, or a dependency in the Layer-H engineering system.</p>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Separate experimental direction</p>
+            <h2 id="research-title">Quantum research,<br><span>kept distinct from the product.</span></h2>
+            <p>Quantum computing is a separate experimental research direction. Historical records include offline quantum-algorithm studies, physical quantum processor experiments, and evidence collection and verification. Detailed results are not presented here.</p>
           </div>
-          <p class="research-tag">Optional research<br><span>Not a product claim</span></p>
+          <p class="research-tag">Experimental research<br><span>No advantage claim</span></p>
         </div>
       </section>
 
       <section class="access-section section-pad" id="early-access" aria-labelledby="access-title">
         <div class="shell access-panel">
-          <div class="access-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <img class="access-logo" width="58" height="58" src="assets/layer-h-axis.png" alt="" aria-hidden="true">
           <div class="access-copy">
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Early access</p>
             <h2 id="access-title">In preparation.</h2>
@@ -215,7 +300,7 @@
     <footer class="site-footer">
       <div class="shell footer-inner">
         <a class="brand footer-brand" href="#top" aria-label="Layer-H Systems, back to top">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <img class="brand-logo" width="36" height="36" src="assets/layer-h-axis.png" alt="" aria-hidden="true">
           <span class="brand-name">LAYER<span class="brand-hyphen">-</span>H</span>
         </a>
         <p>Layer-H Systems <span>·</span> Intelligence with accountability.</p>
