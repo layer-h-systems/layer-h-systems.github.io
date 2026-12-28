@@ -20,4 +20,4 @@ Run from this directory:
 python3 tests/smoke_test.py
 ```
 
-The test starts a temporary loopback-only HTTP server and checks the page, local stylesheet, required section anchors, internal links, and absence of remote CSS dependencies. No package installation is required.
+The test starts a temporary loopback-only HTTP server and checks the page, local stylesheet and favicon, release metadata, section anchors, internal links, semantic landmarks, heading order, keyboard focus and reduced-motion hooks, and absence of scripts or remote assets. No package installation is required.
