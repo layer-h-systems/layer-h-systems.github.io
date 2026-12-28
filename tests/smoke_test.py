@@ -1,4 +1,7 @@
+import hashlib
 import re
+import struct
+from html import unescape
 from html.parser import HTMLParser
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -16,8 +19,14 @@ REQUIRED_SECTIONS = {
     "demonstration",
     "research",
     "early-access",
+    "epistemic-core",
+    "modular-architecture",
+    "state-reuse",
+    "swarm",
+    "validation",
 }
 REQUIRED_METADATA = {"description", "og:title", "og:description", "og:type"}
+AXIS_SHA256 = "3cb6bbb2597d3343647b845a88952a508550fdc1ca2d78a91e9de0a22e6929a5"
 
 
 class PageParser(HTMLParser):
@@ -35,6 +44,8 @@ class PageParser(HTMLParser):
         self.nav_labels = []
         self.heading_levels = []
         self.scripts = []
+        self.text_parts = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -56,6 +67,8 @@ class PageParser(HTMLParser):
             self.heading_levels.append(int(tag[1]))
         if tag == "script":
             self.scripts.append(values.get("src", "inline script"))
+        if tag == "img":
+            self.images.append(values)
         for attribute in ("href", "src"):
             value = values.get(attribute)
             if not value:
@@ -73,6 +86,7 @@ class PageParser(HTMLParser):
             self.in_title = False
 
     def handle_data(self, data):
+        self.text_parts.append(data)
         if self.in_title:
             self.title_parts.append(data)
 
@@ -113,6 +127,18 @@ def main():
         parser = PageParser()
         parser.feed(html)
         assert parser.lang == "en", "Document language must be English"
+        assert 'href="styles.css?v=r3-axis-fix-1"' in html, (
+            "Stylesheet cache-busting version missing"
+        )
+        brand_logos = [image for image in parser.images if image.get("class") == "brand-logo"]
+        assert [(image.get("width"), image.get("height")) for image in brand_logos] == [
+            ("48", "48"), ("36", "36")
+        ], "Header and footer AXIS logo dimensions must be 48x48 and 36x36"
+        access_logos = [image for image in parser.images if image.get("class") == "access-logo"]
+        assert len(access_logos) == 1, "Early-access AXIS logo must be present"
+        assert (access_logos[0].get("width"), access_logos[0].get("height")) == ("58", "58"), (
+            "Early-access AXIS logo must declare 58x58 dimensions"
+        )
         missing = REQUIRED_SECTIONS - parser.ids
         assert not missing, f"Missing required section anchors: {sorted(missing)}"
         assert not (REQUIRED_METADATA - parser.metadata.keys()), "Required release metadata missing"
@@ -154,6 +180,27 @@ def main():
         assert favicon_type == "image/png" and favicon.startswith(b"\x89PNG\r\n\x1a\n"), (
             "Favicon must be a valid local PNG"
         )
+        logo_path = "assets/layer-h-axis.png"
+        assert logo_path in local_responses, "Local AXIS logo link missing"
+        logo, logo_type = local_responses[logo_path]
+        assert logo_type == "image/png" and logo.startswith(b"\x89PNG\r\n\x1a\n"), (
+            "AXIS logo must be a valid local PNG"
+        )
+        assert hashlib.sha256(logo).hexdigest() == AXIS_SHA256, (
+            "Local AXIS asset does not match the approved source digest"
+        )
+        assert struct.unpack(">II", logo[16:24]) == (500, 500), (
+            "AXIS logo dimensions must be 500x500"
+        )
+        assert struct.unpack(">II", favicon[16:24]) == (64, 64), (
+            "Favicon dimensions must be 64x64"
+        )
+        assert 'sizes="64x64"' in html, "Favicon declaration must specify 64x64"
+        assert html.count('class="brand-logo"') == 2, "Header and footer must use the AXIS logo"
+        assert html.count('class="access-logo"') == 1, "Early access panel must use the AXIS logo"
+        assert 'class="brand-name">LAYER<span class="brand-hyphen">-</span>H</span>' in html, (
+            "LAYER-H wordmark must be preserved"
+        )
         assert parser.external_assets == [], (
             f"Remote assets are not allowed: {parser.external_assets}"
         )
@@ -180,7 +227,66 @@ def main():
         assert "no registration or payment flow" in html, "Early-access limitation missing"
         assert "Layer-H Systems" in html, "Footer identity missing"
         assert "<form" not in html.lower(), "Unexpected form functionality"
-        print("PASS: local HTTP page, stylesheet, and favicon return successfully")
+
+        page_text = " ".join(" ".join(parser.text_parts).split()).lower()
+        required_evidence = (
+            "explicit task identity", "evidence-driven execution", "verification",
+            "traceability", "bounded recovery", "durable execution records",
+            "observed and verified", "outcomes that remain unknown", "human intent",
+            "explicit authorization", "controlled execution", "evidence collection",
+            "human acceptance", "classical optimization", "focused testing",
+            "state reuse", "task identities match", "prompt caching",
+            "development direction", "historical, scoped engineering results",
+            "f6-d2 regression progression", "626 passed", "683 passed",
+            "729 passed", "757 passed", "771 passed", "1 skipped",
+            "49 modules", "november 2026", "14 test cases passed",
+            "25 fresh-process recoveries", "offline quantum-algorithm studies",
+            "physical quantum processor experiments", "evidence collection and verification",
+        )
+        missing_evidence = [item for item in required_evidence if item not in page_text]
+        assert not missing_evidence, f"Missing technical evidence content: {missing_evidence}"
+        qualifications = (
+            "not a claim of universal autonomous recovery",
+            "capabilities verified in specific offline engineering scopes",
+            "not added together",
+            "do not imply unrestricted full-repository coverage",
+            "independent third-party certification",
+            "no verified or production-ready swarm runtime",
+            "no token-cache ratio or cost-saving benchmark",
+            "no advantage claim",
+        )
+        missing_qualifications = [item for item in qualifications if item not in page_text]
+        assert not missing_qualifications, f"Evidence qualification missing: {missing_qualifications}"
+        assert not re.search(r"\b(?:97|98)\s?%", page_text), "Unsupported cache percentage present"
+        assert "autonomous orchestration" in page_text and "is claimed" in page_text
+        assert "automatic module selection" in page_text and "unrestricted plugin execution" in page_text
+        workflow = (
+            "human intent", "explicit authorization", "controlled execution",
+            "evidence collection", "verification", "human acceptance",
+        )
+        workflow_markup = re.search(r'<ol class="workflow".*?</ol>', html, re.S)
+        assert workflow_markup, "Intended workflow list missing"
+        workflow_text = unescape(re.sub(r"<[^>]+>", " ", workflow_markup.group())).lower()
+        workflow_positions = [workflow_text.index(step) for step in workflow]
+        assert workflow_positions == sorted(workflow_positions), "Intended workflow order changed"
+        assert not re.search(r"\b\d+(?:\.\d+)?\s?%", page_text), (
+            "Unsupported percentage claim present"
+        )
+
+        for selector in (".main-nav a", ".core-card p", ".workflow-step p", ".technical-note"):
+            assert selector in css, f"Typography rule missing for {selector}"
+        assert ".main-nav a { font-size: 14px; }" in css
+        assert "font-size: 15px; line-height: 1.7" in css
+        assert "font-size: 13px; line-height: 1.7" in css
+        assert "font-size: 16px; line-height: 1.75" in css
+        assert all(f"max-width: {width}px" in css for width in (980, 760, 480)), (
+            "Expected responsive breakpoints missing"
+        )
+        assert "#developer-core" in html and "#validation" in html and "#research" in html
+        print("PASS: local HTTP page, stylesheet, logo, and favicon return successfully")
+        print("PASS: approved 500x500 AXIS digest and derived 64x64 favicon are verified")
+        print("PASS: header, footer, and early access use the AXIS asset; wordmark is preserved")
+        print("PASS: all three logo dimensions and versioned stylesheet reference are declared")
         print(f"PASS: {len(REQUIRED_SECTIONS)} required section anchors and internal links resolve")
         print("PASS: release metadata, favicon, semantic landmarks, and heading order are present")
         print("PASS: visible keyboard focus and reduced-motion support are present")
@@ -190,6 +296,9 @@ def main():
         )
         print("PASS: no scripts, remote assets, imported CSS, or external CSS URLs")
         print("PASS: illustrative scenario and early-access limitations are disclosed")
+        print("PASS: technical sections, historical results, and qualifications are present")
+        print("PASS: readable typography rules and responsive breakpoints are present")
+        print("PASS: unsupported cache percentages are absent")
     finally:
         server.shutdown()
         server.server_close()
