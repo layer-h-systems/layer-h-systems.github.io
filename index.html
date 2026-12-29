@@ -10,7 +10,7 @@
     <meta property="og:type" content="website">
     <title>Layer-H Systems — Technology & Evidence</title>
     <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
-    <link rel="stylesheet" href="styles.css?v=r3-axis-fix-1">
+    <link rel="stylesheet" href="styles.css?v=r4-product-content-1">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -24,6 +24,7 @@
         <nav class="main-nav" aria-label="Main navigation">
           <a href="#epistemic-core">Epistemic Core</a>
           <a href="#developer-core">Developer Core</a>
+          <a href="#roadmap">Roadmap</a>
           <a href="#validation">Validation</a>
           <a href="#research">Research</a>
           <a class="nav-cta" href="#early-access">Early access <span aria-hidden="true">↗</span></a>
@@ -38,12 +39,13 @@
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Engineering, with boundaries</p>
             <h1 id="hero-title">Intelligence<br>with <span>accountability.</span></h1>
             <p class="hero-lede">Make AI coding agents accountable.</p>
-            <p class="hero-description">Layer-H is developing a system that turns simple human intent into controlled, evidence-driven engineering.</p>
+            <p class="hero-description">Agents propose changes. Layer-H checks the evidence. Humans decide.</p>
+            <p class="hero-description">Developer Core is being built on Layer-H’s existing Epistemic Core and Runtime foundation.</p>
             <div class="hero-actions">
               <a class="button button-primary" href="#developer-core">Explore technology <span aria-hidden="true">↓</span></a>
               <a class="button button-secondary" href="#early-access">Early access <span aria-hidden="true">↗</span></a>
             </div>
-            <p class="hero-note"><span class="note-mark" aria-hidden="true">◇</span> An engineering system under development</p>
+            <p class="hero-note"><span class="note-mark" aria-hidden="true">◇</span> Working offline prototype · Agent integration under development</p>
           </div>
 
           <div class="hero-visual" role="group" aria-label="Conceptual accountability loop: human intent, explicit authority, and a reviewable result">
@@ -92,16 +94,17 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Evidence foundation</p>
               <h2 id="epistemic-title">Epistemic Core:<br><span>know what happened.</span></h2>
             </div>
-            <p class="technical-lede">Epistemic Core is the evidence-oriented foundation of Layer-H: execution records distinguish what was observed and verified from outcomes that remain unknown.</p>
+            <p class="technical-lede">Epistemic Core and Runtime are the existing epistemic and execution foundation beneath Developer Core. Claims, observations, evidence, authority, and uncertainty are distinct; records distinguish what was observed and verified from outcomes that remain unknown.</p>
           </div>
           <div class="evidence-principles">
             <article><span>01</span><h3>Explicit task identity</h3><p>Give each bounded task a defined identity so relevant execution state and evidence can be associated with it.</p></article>
-            <article><span>02</span><h3>Evidence-driven execution</h3><p>Use recorded actions and available evidence to inform execution and review, rather than treating an answer as proof.</p></article>
-            <article><span>03</span><h3>Verification & traceability</h3><p>Connect task intent, execution records, checks, and their outcomes for review.</p></article>
-            <article><span>04</span><h3>Bounded recovery</h3><p>Historical engineering records document bounded offline recovery and verification behavior.</p></article>
-            <article><span>05</span><h3>Durable execution records</h3><p>Retain task records that support later inspection of the execution and its evidence.</p></article>
-            <article><span>06</span><h3>Knowns & unknowns</h3><p>Keep observed facts separate from outcomes that could not be established.</p></article>
+            <article><span>02</span><h3>Trust &amp; provenance</h3><p>Keep the origin and provenance of task inputs and records visible; authority is distinct from a claim or observation.</p></article>
+            <article><span>03</span><h3>Evidence verification</h3><p>Check evidence and execution artifacts against explicit criteria; a claim alone is not proof.</p></article>
+            <article><span>04</span><h3>Uncertainty management</h3><p>Keep observations, evidence, and unresolved uncertainty distinct rather than treating unknown outcomes as facts.</p></article>
+            <article><span>05</span><h3>Durable execution records</h3><p>Retain records that support later inspection of task identity, execution, evidence, and outcomes.</p></article>
+            <article><span>06</span><h3>Bounded recovery</h3><p>Historical engineering records document bounded offline recovery and verification behavior.</p></article>
           </div>
+          <div class="principle-callout core-principle"><span class="callout-mark" aria-hidden="true">//</span><p>Completion is not verification. Verification is not human acceptance.</p></div>
           <p class="qualification-note">Recovery behavior described here is limited to documented offline engineering scopes; it is not a claim of universal autonomous recovery.</p>
         </div>
       </section>
@@ -113,39 +116,39 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Layer-H Developer Core</p>
               <h2 id="core-title">Engineering control,<br><span>built into the process.</span></h2>
             </div>
-            <p class="core-intro-copy">Developer Core is an engineering system under development for independent developers and engineering teams. Product objectives are distinct from capabilities verified in specific offline engineering scopes.</p>
+            <p class="core-intro-copy">Developer Core is the product layer being built on the existing Epistemic Core and Runtime. A scoped offline prototype demonstrates external code-change candidate intake, identity and integrity checks, observed file-scope checks around local tests, and evidence review. Agent integration is under development.</p>
           </div>
           <div class="core-grid">
             <article class="core-card">
               <span class="core-number">01</span>
               <div class="core-icon icon-boundary" aria-hidden="true"><span></span></div>
-              <h3>Controlled execution</h3>
-              <p>Keep agent work within explicit, human-defined scope and authority.</p>
-              <span class="card-type">Design focus</span>
+              <h3>Candidate intake</h3>
+              <p>Manually hand off an external code-change candidate; verify its content integrity.</p>
+              <span class="card-type">Offline prototype</span>
             </article>
             <article class="core-card">
               <span class="core-number">02</span>
               <div class="core-icon icon-verify" aria-hidden="true"><span></span><span></span></div>
-              <h3>Verification</h3>
-              <p>Make verification part of the workflow, with evidence available for review.</p>
-              <span class="card-type">Design focus</span>
+              <h3>Mission &amp; baseline identity</h3>
+              <p>Validate that the candidate matches the declared mission and original source baseline.</p>
+              <span class="card-type">Offline prototype</span>
             </article>
             <article class="core-card">
               <span class="core-number">03</span>
               <div class="core-icon icon-trace" aria-hidden="true"><span></span><span></span><span></span></div>
-              <h3>Traceability</h3>
-              <p>Connect the request, authorized actions, resulting changes, and review.</p>
-              <span class="card-type">Design focus</span>
+              <h3>Observed file scope</h3>
+              <p>Check file scope before and after local test execution for unexpected changes.</p>
+              <span class="card-type">Offline prototype</span>
             </article>
             <article class="core-card">
               <span class="core-number">04</span>
               <div class="core-icon icon-resource" aria-hidden="true"><span></span></div>
-              <h3>Resource management</h3>
-              <p>Bring resource use and operational boundaries into the engineering model.</p>
-              <span class="card-type">Design focus</span>
+              <h3>Evidence &amp; acceptance</h3>
+              <p>Verify execution evidence and artifact contents; keep human acceptance separate.</p>
+              <span class="card-type">Offline prototype</span>
             </article>
           </div>
-          <p class="maturity-note">Product objectives are not a statement that every capability is available or has been verified beyond its specific engineering scope.</p>
+          <p class="maturity-note">The prototype includes execution evidence and artifact verification; observed file snapshots are not OS sandboxing. Resource management remains a bounded design direction—not general memory, cost, or resource enforcement. Capabilities verified in specific offline engineering scopes remain limited to those scopes.</p>
         </div>
       </section>
 
@@ -156,7 +159,7 @@
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> How it works</p>
               <h2 id="workflow-title">A deliberate path<br><span>from ask to acceptance.</span></h2>
             </div>
-            <p class="workflow-aside">The intended model keeps human authority at the beginning and the end.</p>
+            <p class="workflow-aside">Separate execution from verification. Keep authority with humans. This is a proposed workflow, not a fully automated service.</p>
           </div>
           <ol class="workflow" aria-label="Intended Layer-H engineering flow">
             <li class="workflow-step">
@@ -165,26 +168,26 @@
             </li>
             <li class="workflow-step">
               <span class="step-index">02</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Explicit authorization</h3><p>Scope and permitted actions are made explicit.</p>
+              <h3>Candidate &amp; baseline</h3><p>A person defines the allowed changes. Verify the candidate against the mission and original source baseline.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">03</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Controlled execution</h3><p>Work proceeds within the authorized boundary.</p>
+              <h3>Local execution</h3><p>Apply the reviewed candidate, check observed file scope, and run authorized local tests through the Runtime.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">04</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Evidence collection</h3><p>Changes and relevant records are surfaced for review.</p>
+              <h3>Execution evidence</h3><p>Record the result and check observed file scope after local test execution.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">05</span><span class="step-node" aria-hidden="true"></span>
-              <h3>Verification</h3><p>Checks and their evidence inform a human review.</p>
+              <h3>Verification</h3><p>Verify test outcomes, artifact contents, and observed-scope check evidence.</p>
             </li>
             <li class="workflow-step">
               <span class="step-index">06</span><span class="step-node" aria-hidden="true"></span>
               <h3>Human acceptance</h3><p>A person decides whether the result is acceptable.</p>
             </li>
           </ol>
-          <p class="workflow-caption"><span class="caption-line" aria-hidden="true"></span> Intended engineering model · capabilities are under development</p>
+          <p class="workflow-caption"><span class="caption-line" aria-hidden="true"></span> Proposed engineering model · execution, verification, authority, and acceptance remain distinct</p>
         </div>
       </section>
 
@@ -193,19 +196,39 @@
           <div class="demo-intro">
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Demonstration</p>
             <h2 id="demo-title">Bound the work.<br><span>Keep the evidence.</span></h2>
-            <p>A hypothetical engineering request, shown as an illustrative scenario of the intended Layer-H approach.</p>
-            <span class="scenario-label"><span aria-hidden="true">◇</span> Illustrative scenario · not a live production service</span>
+            <p>The recorded DCR-03 offline demonstration changes a Python greeting using trusted local code. The candidate was handed off manually.</p>
+            <span class="scenario-label"><span aria-hidden="true">◇</span> Recorded offline demonstration · trusted local code</span>
           </div>
-          <div class="scenario" aria-label="Illustrative workflow scenario">
-            <div class="scenario-request"><span class="scenario-label-small">THE REQUEST</span><p>“Improve the parser’s error message for an invalid input.”</p></div>
+          <div class="scenario" aria-label="Recorded DCR-03 offline demonstration and negative control">
+            <div class="scenario-request"><span class="scenario-label-small">MISSION</span><p>Add an exclamation mark to a Python greeting.</p><div class="greeting-pair"><div><span>BEFORE</span><code>Hello, Ada</code></div><div><span>AFTER</span><code>Hello, Ada!</code></div></div></div>
             <div class="scenario-steps">
-              <div class="scenario-step"><span class="scenario-index">A</span><div><strong>Authorize</strong><p>Define relevant files, allowed changes, and verification expectations.</p></div></div>
-              <div class="scenario-step"><span class="scenario-index">B</span><div><strong>Execute within scope</strong><p>Carry out the bounded engineering task; keep unrelated changes out of scope.</p></div></div>
-              <div class="scenario-step"><span class="scenario-index">C</span><div><strong>Present evidence</strong><p>Show the proposed change and the verification evidence available for review.</p></div></div>
-              <div class="scenario-step"><span class="scenario-index">D</span><div><strong>Leave acceptance to a person</strong><p>A human reviews the evidence and decides what happens next.</p></div></div>
+              <div class="scenario-step"><span class="scenario-index">01</span><div><strong>Identity &amp; intake</strong><p>External candidate integrity verified; mission and original source identity matched.</p></div></div>
+              <div class="scenario-step"><span class="scenario-index">02</span><div><strong>Scoped local execution</strong><p>Pre-execution scope check passed. Local Runtime reached PASSED. One acceptance test passed, with zero failures and zero errors.</p></div></div>
+              <div class="scenario-step"><span class="scenario-index">03</span><div><strong>Post-run evidence</strong><p>Post-execution scope check passed. Three artifact contents were verified by hash and size.</p></div></div>
+              <div class="scenario-step negative-control"><span class="scenario-index">!</span><div><strong>Recorded unexpected-file negative control</strong><p>The scope check detected a deliberately created unexpected file and rejected the scope result. This is not OS-level sandbox enforcement.</p></div></div>
+              <div class="scenario-step"><span class="scenario-index">04</span><div><strong>Human decision remains separate</strong><p>Human acceptance remained PENDING; execution and verification did not accept the change.</p></div></div>
             </div>
-            <p class="scenario-disclaimer">Illustrative sequence only. No agent, repository, or verification service is connected to this page.</p>
+            <p class="scenario-disclaimer">Recorded offline demonstration only. Manual candidate handoff; no live service or automated AI-agent integration is connected to this page. File snapshot checks are not OS sandboxing.</p>
           </div>
+        </div>
+      </section>
+
+      <section class="roadmap-section section-pad" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="shell">
+          <div class="technical-intro">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span> Product development</p>
+              <h2 id="roadmap-title">Built in evidence-led<br><span>steps.</span></h2>
+            </div>
+            <p class="technical-lede">Offline capabilities and future product milestones are stated separately. Early access is in preparation, not an operational registration service.</p>
+          </div>
+          <ol class="roadmap-list">
+            <li><span>01</span><div><h3>Evidence-oriented execution foundation</h3><p>Implemented within recorded scope.</p></div></li>
+            <li><span>02</span><div><h3>Controlled code-change intake</h3><p>Demonstrated in a scoped offline prototype.</p></div></li>
+            <li><span>03</span><div><h3>Controlled mission exchange</h3><p>Next milestone.</p></div></li>
+            <li><span>04</span><div><h3>AI coding-agent integration</h3><p>Planned; not currently connected.</p></div></li>
+            <li><span>05</span><div><h3>Early access</h3><p>In preparation; no registration flow is operational on this site.</p></div></li>
+          </ol>
         </div>
       </section>
 
@@ -223,7 +246,7 @@
               <span class="technical-label">OPT-IN INTEGRATION</span>
               <h3>Classical optimization</h3>
               <p>A bounded, opt-in classical optimization integration has recorded implementation and focused testing.</p>
-              <p class="technical-note">This evidence does not establish automatic module selection or unrestricted plugin execution.</p>
+              <p class="technical-note">The opt-in classical optimization adapter is not automatically selected or integrated into the Developer Core execution workflow; this evidence does not establish unrestricted plugin execution.</p>
             </article>
             <article class="architecture-card reuse-card" id="state-reuse">
               <span class="technical-label">LOCAL TASK STATE</span>

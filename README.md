@@ -1,6 +1,6 @@
 # Layer-H Systems website
 
-A dependency-free static engineering and research website for Layer-H Systems. It presents the intended Developer Core workflow, the Epistemic Core evidence model, modular engineering directions, and historical results from bounded offline scopes. Results are explicitly qualified and do not imply general production readiness or full-repository coverage.
+A dependency-free static engineering and research website for Layer-H Systems. It presents the existing Epistemic Core and Runtime foundation, a scoped recorded offline Developer Core prototype, planned product milestones, modular engineering directions, and historical results from bounded offline scopes. Results are explicitly qualified and do not imply general production readiness or full-repository coverage.
 
 ## Preview locally
 
@@ -20,4 +20,4 @@ Run from this directory:
 python3 -B tests/smoke_test.py
 ```
 
-The test starts a temporary loopback-only HTTP server and checks the page, local stylesheet and favicon, release metadata, section anchors, internal links, semantic landmarks, heading order, keyboard focus, reduced-motion support, minimum secondary-text contrast, approved technical evidence and qualifications, readable type rules, responsive breakpoints, and absence of scripts or remote assets. No package installation is required.
+The test starts a temporary loopback-only HTTP server and checks the page, local stylesheet and favicon, release metadata, section anchors, internal links, semantic landmarks, heading order, keyboard focus, reduced-motion support, minimum secondary-text contrast, scoped technical evidence, recorded demonstration outcomes, and claim qualifications, readable type rules, responsive breakpoints, and absence of scripts or remote assets. No package installation is required.

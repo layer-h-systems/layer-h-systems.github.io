@@ -16,6 +16,7 @@ REQUIRED_SECTIONS = {
     "problem",
     "developer-core",
     "how-it-works",
+    "roadmap",
     "demonstration",
     "research",
     "early-access",
@@ -127,7 +128,7 @@ def main():
         parser = PageParser()
         parser.feed(html)
         assert parser.lang == "en", "Document language must be English"
-        assert 'href="styles.css?v=r3-axis-fix-1"' in html, (
+        assert 'href="styles.css?v=r4-product-content-1"' in html, (
             "Stylesheet cache-busting version missing"
         )
         brand_logos = [image for image in parser.images if image.get("class") == "brand-logo"]
@@ -223,18 +224,39 @@ def main():
         assert ":focus-visible" in css, "Visible keyboard focus styling is required"
         assert "prefers-reduced-motion: reduce" in css, "Reduced-motion support is required"
         assert "https://github.com/layer-h-systems" in html, "Official GitHub link missing"
-        assert "Illustrative scenario" in html, "Scenario disclaimer missing"
+        assert "Recorded offline demonstration" in html, "Recorded demonstration label missing"
         assert "no registration or payment flow" in html, "Early-access limitation missing"
         assert "Layer-H Systems" in html, "Footer identity missing"
         assert "<form" not in html.lower(), "Unexpected form functionality"
 
         page_text = " ".join(" ".join(parser.text_parts).split()).lower()
+        assert "not os-level sandbox enforcement" in page_text
+        assert "deliberately created unexpected file and rejected the scope result" in page_text
+        assert "human acceptance remained pending" in page_text
+        assert "no live service or automated ai-agent integration is connected" in page_text
+        assert "not a fully automated service" in page_text
+        assert "no registration flow is operational on this site" in page_text
+        prohibited_claims = (
+            "universal ai hallucination detection", "guaranteed correctness of generated code",
+            "unrestricted autonomous execution", "untrusted-code sandboxing",
+            "authenticated ai-agent authorship", "measured api cost savings",
+            "quantum advantage",
+        )
+        assert not [claim for claim in prohibited_claims if claim in page_text]
         required_evidence = (
-            "explicit task identity", "evidence-driven execution", "verification",
-            "traceability", "bounded recovery", "durable execution records",
+            "explicit task identity", "trust & provenance", "evidence verification",
+            "uncertainty management", "bounded recovery", "durable execution records",
             "observed and verified", "outcomes that remain unknown", "human intent",
-            "explicit authorization", "controlled execution", "evidence collection",
-            "human acceptance", "classical optimization", "focused testing",
+            "candidate & baseline", "local execution", "execution evidence",
+            "human acceptance", "completion is not verification", "humans decide",
+            "classical optimization", "focused testing", "working offline prototype",
+            "agent integration under development", "controlled mission exchange",
+            "external candidate integrity verified", "mission and original source identity matched",
+            "pre-execution scope check passed", "local runtime reached passed",
+            "one acceptance test passed", "zero failures", "zero errors",
+            "post-execution scope check passed", "three artifact contents",
+            "verified by hash and size", "recorded unexpected-file negative control",
+            "manual candidate handoff", "ai coding-agent integration",
             "state reuse", "task identities match", "prompt caching",
             "development direction", "historical, scoped engineering results",
             "f6-d2 regression progression", "626 passed", "683 passed",
@@ -259,10 +281,11 @@ def main():
         assert not missing_qualifications, f"Evidence qualification missing: {missing_qualifications}"
         assert not re.search(r"\b(?:97|98)\s?%", page_text), "Unsupported cache percentage present"
         assert "autonomous orchestration" in page_text and "is claimed" in page_text
-        assert "automatic module selection" in page_text and "unrestricted plugin execution" in page_text
+        assert "not automatically selected or integrated into the developer core execution workflow" in page_text
+        assert "unrestricted plugin execution" in page_text
         workflow = (
-            "human intent", "explicit authorization", "controlled execution",
-            "evidence collection", "verification", "human acceptance",
+            "human intent", "candidate & baseline", "local execution",
+            "execution evidence", "verification", "human acceptance",
         )
         workflow_markup = re.search(r'<ol class="workflow".*?</ol>', html, re.S)
         assert workflow_markup, "Intended workflow list missing"
@@ -295,7 +318,7 @@ def main():
             f"(minimum {minimum_contrast:.2f}:1)"
         )
         print("PASS: no scripts, remote assets, imported CSS, or external CSS URLs")
-        print("PASS: illustrative scenario and early-access limitations are disclosed")
+        print("PASS: recorded DCR-03 outcomes, negative control, and early-access limitations are disclosed")
         print("PASS: technical sections, historical results, and qualifications are present")
         print("PASS: readable typography rules and responsive breakpoints are present")
         print("PASS: unsupported cache percentages are absent")
