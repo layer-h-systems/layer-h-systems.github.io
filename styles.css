@@ -278,6 +278,24 @@ h1, h2 { font-weight: 530; letter-spacing: -.045em; line-height: 1.12; }
 }
 
 
+
+.core-principle { margin: 20px 0 0; }
+.greeting-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 17px; }
+.greeting-pair > div { display: grid; gap: 7px; padding: 12px; border: 1px solid var(--line); background: rgba(8, 17, 25, .35); }
+.greeting-pair span { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+.greeting-pair code { color: #dce5eb; font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.negative-control { background: rgba(97, 217, 232, .035); }
+.roadmap-section { border-top: 1px solid var(--line); background: #101923; }
+.roadmap-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.roadmap-list li { display: grid; grid-template-columns: 38px 1fr; gap: 13px; min-height: 105px; padding: 21px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(22, 35, 47, .42), rgba(13, 21, 30, .18)); }
+.roadmap-list li > span { color: var(--cyan); font: 700 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.roadmap-list h3 { margin: 0 0 7px; font-size: 16px; font-weight: 600; }
+.roadmap-list p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
+@media (max-width: 480px) {
+  .greeting-pair { grid-template-columns: 1fr; }
+  .roadmap-list { grid-template-columns: 1fr; }
+}
+
 /* Readable technical copy while retaining the established visual system. */
 .main-nav a { font-size: 14px; }
 .main-nav a:not(.nav-cta) { font-size: 14px; }
