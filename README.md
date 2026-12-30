@@ -1,6 +1,6 @@
 # Layer-H Systems website
 
-A dependency-free static engineering and research website for Layer-H Systems. It presents the existing Epistemic Core and Runtime foundation, a scoped recorded offline Developer Core prototype, planned product milestones, modular engineering directions, and historical results from bounded offline scopes. Results are explicitly qualified and do not imply general production readiness or full-repository coverage.
+A dependency-free static engineering and research website for Layer-H Systems. It presents the existing Epistemic Core and Runtime foundation, a scoped recorded offline Developer Core prototype, planned product milestones, modular engineering directions, historical results from bounded offline scopes, and qualified provider-reported engineering telemetry. Results are explicitly scoped and do not imply general production readiness, full-repository coverage, or causal customer savings. The Engineering Efficiency section links to its public technical report.
 
 ## Preview locally
 

@@ -25,6 +25,7 @@ REQUIRED_SECTIONS = {
     "state-reuse",
     "swarm",
     "validation",
+    "engineering-efficiency",
 }
 REQUIRED_METADATA = {"description", "og:title", "og:description", "og:type"}
 AXIS_SHA256 = "3cb6bbb2597d3343647b845a88952a508550fdc1ca2d78a91e9de0a22e6929a5"
@@ -128,7 +129,7 @@ def main():
         parser = PageParser()
         parser.feed(html)
         assert parser.lang == "en", "Document language must be English"
-        assert 'href="styles.css?v=r4-product-content-1"' in html, (
+        assert 'href="styles.css?v=r5-engineering-efficiency-1"' in html, (
             "Stylesheet cache-busting version missing"
         )
         brand_logos = [image for image in parser.images if image.get("class") == "brand-logo"]
@@ -171,10 +172,21 @@ def main():
         local_responses = {}
         for target in sorted(set(internal_targets)):
             body, target_type = fetch(target)
-            assert target_type in {"text/html", "text/css", "image/png"}, (
+            assert target_type in {"text/html", "text/css", "text/markdown", "image/png"}, (
                 f"Unexpected local resource type for {target}: {target_type}"
             )
             local_responses[urlsplit(target).path.lstrip("/")] = (body, target_type)
+
+        report_path = "docs/engineering-efficiency-r1.md"
+        assert report_path in local_responses, "Public engineering efficiency report link missing"
+        report, report_type = local_responses[report_path]
+        assert report_type == "text/markdown", "Public technical report must be served as Markdown"
+        report_text = report.decode("utf-8").lower()
+        for value in ("930,263,153", "15,937", "95.11%", "493,912,043", "4,450", "96.67%", "29.08"):
+            assert value in report_text, f"Report is missing telemetry value {value}"
+        assert "not a causal benchmark" in report_text
+        assert "not an equivalent percentage of cost savings" in report_text
+        assert "no project spending" in report_text
 
         assert "favicon.png" in local_responses, "Local favicon link missing"
         favicon, favicon_type = local_responses["favicon.png"]
@@ -292,9 +304,17 @@ def main():
         workflow_text = unescape(re.sub(r"<[^>]+>", " ", workflow_markup.group())).lower()
         workflow_positions = [workflow_text.index(step) for step in workflow]
         assert workflow_positions == sorted(workflow_positions), "Intended workflow order changed"
-        assert not re.search(r"\b\d+(?:\.\d+)?\s?%", page_text), (
-            "Unsupported percentage claim present"
+        observed_percentages = set(re.findall(r"\b\d+(?:\.\d+)?\s?%", page_text))
+        assert observed_percentages == {"95.11%", "96.67%"}, (
+            f"Unexpected percentage claims present: {sorted(observed_percentages)}"
         )
+        for value in ("930,263,153", "15,937", "95.11%", "493,912,043", "4,450", "96.67%", "29.08x"):
+            assert value in page_text, f"Engineering efficiency metric missing: {value}"
+        assert "october 2 – december 30, 2026" in page_text
+        assert "founder-provided openai analytics screenshots" in page_text
+        assert "not a causal benchmark" in page_text
+        assert "cache-hit rate is not cost savings" in page_text
+        assert "no customer savings are guaranteed" in page_text
 
         for selector in (".main-nav a", ".core-card p", ".workflow-step p", ".technical-note"):
             assert selector in css, f"Typography rule missing for {selector}"
@@ -302,6 +322,8 @@ def main():
         assert "font-size: 15px; line-height: 1.7" in css
         assert "font-size: 13px; line-height: 1.7" in css
         assert "font-size: 16px; line-height: 1.75" in css
+        assert ".efficiency-metrics { grid-template-columns: 1fr; gap:" in css
+        assert ".efficiency-section { scroll-margin-top: 108px; }" in css
         assert all(f"max-width: {width}px" in css for width in (980, 760, 480)), (
             "Expected responsive breakpoints missing"
         )
@@ -321,7 +343,7 @@ def main():
         print("PASS: recorded DCR-03 outcomes, negative control, and early-access limitations are disclosed")
         print("PASS: technical sections, historical results, and qualifications are present")
         print("PASS: readable typography rules and responsive breakpoints are present")
-        print("PASS: unsupported cache percentages are absent")
+        print("PASS: only the two reported cache-hit percentages are present")
     finally:
         server.shutdown()
         server.server_close()
